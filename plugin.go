@@ -2,11 +2,11 @@ package redislock
 
 import (
 	"context"
-	"github.com/redis/go-redis/v9"
-	"github.com/roadrunner-server/errors"
-	"go.uber.org/zap"
-	"redislock/client"
+	"log/slog"
 	"time"
+
+	"github.com/ASG-Digital/rr-redis-lock/client"
+	"github.com/roadrunner-server/errors"
 )
 
 const PluginName string = "redislock"
@@ -18,7 +18,7 @@ type Config struct {
 
 type Plugin struct {
 	enabled     bool
-	log         *zap.Logger
+	log         *slog.Logger
 	redisClient redis.UniversalClient
 	cfg         *Config
 }
@@ -31,7 +31,7 @@ type Configurer interface {
 }
 
 type Logger interface {
-	NamedLogger(name string) *zap.Logger
+	NamedLogger(name string) *slog.Logger
 }
 
 func (p *Plugin) Init(cfg Configurer, log Logger) error {
