@@ -2,6 +2,9 @@ package client
 
 import (
 	"log/slog"
+
+	"github.com/redis/go-redis/extra/redisotel/v9"
+	"github.com/redis/go-redis/v9"
 )
 
 func NewRedisDriver(log *slog.Logger, cfg *Config) (redis.UniversalClient, error) {
