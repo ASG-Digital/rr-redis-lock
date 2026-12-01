@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/ASG-Digital/rr-redis-lock/client"
+	"github.com/redis/go-redis/v9"
 	"github.com/roadrunner-server/errors"
 )
 

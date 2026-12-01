@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/redis/go-redis/v9"
 	lockApi "github.com/roadrunner-server/api-go/v6/lock/v1"
 )
 
