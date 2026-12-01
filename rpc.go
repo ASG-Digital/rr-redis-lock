@@ -4,10 +4,10 @@ import (
 	"context"
 	_ "embed"
 	"errors"
-	"github.com/redis/go-redis/v9"
-	lockApi "github.com/roadrunner-server/api/v4/build/lock/v1beta1"
-	"go.uber.org/zap"
+	"log/slog"
 	"time"
+
+	lockApi "github.com/roadrunner-server/api-go/v6/lock/v1"
 )
 
 //go:embed scripts/exists.lua
@@ -30,7 +30,7 @@ var updateTtlScript string
 
 type rpc struct {
 	plugin *Plugin
-	log    *zap.Logger
+	log    *slog.Logger
 }
 
 func (p *Plugin) RPC() any {
@@ -43,10 +43,10 @@ func (p *Plugin) RPC() any {
 func (r *rpc) Lock(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"lock request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
@@ -112,10 +112,10 @@ func (r *rpc) Lock(req *lockApi.Request, resp *lockApi.Response) error {
 func (r *rpc) LockRead(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"read lock request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
@@ -181,10 +181,10 @@ func (r *rpc) LockRead(req *lockApi.Request, resp *lockApi.Response) error {
 func (r *rpc) Release(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"release request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
@@ -226,10 +226,10 @@ func (r *rpc) Release(req *lockApi.Request, resp *lockApi.Response) error {
 func (r *rpc) ForceRelease(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"force release request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
@@ -268,10 +268,10 @@ func (r *rpc) ForceRelease(req *lockApi.Request, resp *lockApi.Response) error {
 func (r *rpc) Exists(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"exists request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
@@ -314,10 +314,10 @@ func (r *rpc) Exists(req *lockApi.Request, resp *lockApi.Response) error {
 func (r *rpc) UpdateTTL(req *lockApi.Request, resp *lockApi.Response) error {
 	r.log.Debug(
 		"exists request received",
-		zap.Int("ttl", int(req.GetTtl())),
-		zap.Int("wait_ttl", int(req.GetWait())),
-		zap.String("resource", req.GetResource()),
-		zap.String("id", req.GetId()),
+		slog.Int("ttl", int(req.GetTtl())),
+		slog.Int("wait_ttl", int(req.GetWait())),
+		slog.String("resource", req.GetResource()),
+		slog.String("id", req.GetId()),
 	)
 
 	if !r.plugin.Enabled() {
